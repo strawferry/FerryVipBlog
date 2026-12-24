@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 6.3.0">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha256-HtsXJanqjKTc8vVQjO4YMhiqFoXkfBsjBWcX91T1jr8=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-center-atom.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous"></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"strawferry.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.18.0","exturl":true,"sidebar":{"position":"right","width":320,"display":"post","padding":18,"offset":12},"copycode":{"enable":true,"show_result":true,"style":"mac"},"fold":{"enable":true,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":true,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="以车联网安全分析为例，介绍袋鼠智能体的应用创建、配置、发布，以及 Web App（支持 iframe 嵌入）、JS SDK 和 API 三种接入方式。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="袋鼠智能体应用中心：一次配置，接入多个业务系统">
+<meta property="og:url" content="https://strawferry.github.io/2026/06/11/%E8%A2%8B%E9%BC%A0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8%E4%B8%AD%E5%BF%83%EF%BC%9A%E4%B8%80%E6%AC%A1%E9%85%8D%E7%BD%AE%EF%BC%8C%E6%8E%A5%E5%85%A5%E5%A4%9A%E4%B8%AA%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9F/index.html">
+<meta property="og:site_name" content="FerryVip&#39;s Blog">
+<meta property="og:description" content="以车联网安全分析为例，介绍袋鼠智能体的应用创建、配置、发布，以及 Web App（支持 iframe 嵌入）、JS SDK 和 API 三种接入方式。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-22-09-43-t94rs7.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-22-09-41-g1wwpz.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-32-aGVvN6.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-33-SZBxdi.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-34-bgiLpa.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-14-59szdb.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-23-63dNXJ.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-27-bRClIr.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-22-nzkS6j.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-22-bVkDcp.png">
+<meta property="og:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-35-RoAzoL.png">
+<meta property="article:published_time" content="2026-06-11T09:38:00.000Z">
+<meta property="article:modified_time" content="2026-12-22T03:18:14.467Z">
+<meta property="article:author" content="FerryVip">
+<meta property="article:tag" content="产品设计">
+<meta property="article:tag" content="DataAgent">
+<meta property="article:tag" content="Dify">
+<meta property="article:tag" content="Agent Harness">
+<meta property="article:tag" content="Skill">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="应用中心">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-22-09-43-t94rs7.png">
+
+
+<link rel="canonical" href="https://strawferry.github.io/2026/06/11/%E8%A2%8B%E9%BC%A0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8%E4%B8%AD%E5%BF%83%EF%BC%9A%E4%B8%80%E6%AC%A1%E9%85%8D%E7%BD%AE%EF%BC%8C%E6%8E%A5%E5%85%A5%E5%A4%9A%E4%B8%AA%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9F/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://strawferry.github.io/2026/06/11/%E8%A2%8B%E9%BC%A0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8%E4%B8%AD%E5%BF%83%EF%BC%9A%E4%B8%80%E6%AC%A1%E9%85%8D%E7%BD%AE%EF%BC%8C%E6%8E%A5%E5%85%A5%E5%A4%9A%E4%B8%AA%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9F/","path":"2026/06/11/袋鼠智能体应用中心：一次配置，接入多个业务系统/","title":"袋鼠智能体应用中心：一次配置，接入多个业务系统"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>袋鼠智能体应用中心：一次配置，接入多个业务系统 | FerryVip's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-88853535-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-88853535-1","only_pageview":false}</script>
+  <script src="/js/third-party/analytics/google-analytics.js"></script>
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "kt6ijw4ygg");
+  </script>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">FerryVip's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术分享</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="home fa-fw"></i>首页</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="archive fa-fw"></i>归档<span class="badge">46</span></a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%BA%94%E7%94%A8%E4%B8%AD%E5%BF%83"><span class="nav-number">1.</span> <span class="nav-text">一、应用中心</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%88%9B%E5%BB%BA%E6%88%96%E5%AF%BC%E5%85%A5%E5%BA%94%E7%94%A8"><span class="nav-number">2.</span> <span class="nav-text">二、创建或导入应用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E9%85%8D%E7%BD%AE%E5%BA%94%E7%94%A8"><span class="nav-number">3.</span> <span class="nav-text">三、配置应用</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86"><span class="nav-number">4.</span> <span class="nav-text">四、发布管理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%8E%A5%E5%85%A5%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9F"><span class="nav-number">5.</span> <span class="nav-text">五、接入业务系统</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#JS-SDK-%E5%A6%82%E4%BD%95%E9%85%8D%E5%90%88%E5%BD%93%E5%89%8D%E9%A1%B5%E9%9D%A2"><span class="nav-number">5.1.</span> <span class="nav-text">JS SDK 如何配合当前页面</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E8%BF%90%E8%A1%8C%E6%97%A5%E5%BF%97%E5%92%8C%E7%9B%91%E6%8E%A7"><span class="nav-number">6.</span> <span class="nav-text">六、运行日志和监控</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%80%BB%E7%BB%93%E4%B8%8E%E5%90%8E%E7%BB%AD%E8%A7%84%E5%88%92"><span class="nav-number">7.</span> <span class="nav-text">七、总结与后续规划</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="FerryVip"
+      src="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2023-08-20/icon-11-57-fa4iZT.jpg">
+  <p class="site-author-name" itemprop="name">FerryVip</p>
+  <div class="site-description" itemprop="description">好好过一生</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">46</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">36</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3N0cmF3ZmVycnk=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;strawferry"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly94aWFvaG9uZ3NodXNoYXJlLm9ubGluZQ==" title="Share工具 → https:&#x2F;&#x2F;xiaohongshushare.online"><i class="fa fa-link fa-fw"></i>Share工具</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC8="><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://strawferry.github.io/2026/06/11/%E8%A2%8B%E9%BC%A0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8%E4%B8%AD%E5%BF%83%EF%BC%9A%E4%B8%80%E6%AC%A1%E9%85%8D%E7%BD%AE%EF%BC%8C%E6%8E%A5%E5%85%A5%E5%A4%9A%E4%B8%AA%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2023-08-20/icon-11-57-fa4iZT.jpg">
+      <meta itemprop="name" content="FerryVip">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="FerryVip's Blog">
+      <meta itemprop="description" content="好好过一生">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="袋鼠智能体应用中心：一次配置，接入多个业务系统 | FerryVip's Blog">
+      <meta itemprop="description" content="以车联网安全分析为例，介绍袋鼠智能体的应用创建、配置、发布，以及 Web App（支持 iframe 嵌入）、JS SDK 和 API 三种接入方式。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          袋鼠智能体应用中心：一次配置，接入多个业务系统
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-06-11 17:38:00" itemprop="dateCreated datePublished" datetime="2026-06-11T17:38:00+08:00">2026-06-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-22 11:18:14" itemprop="dateModified" datetime="2026-12-22T11:18:14+08:00">2026-12-22</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-Agent/" itemprop="url" rel="index"><span itemprop="name">AI Agent</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">以车联网安全分析为例，介绍袋鼠智能体的应用创建、配置、发布，以及 Web App（支持 iframe 嵌入）、JS SDK 和 API 三种接入方式。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>袋鼠智能体（DataAgent）的应用中心将本地配置好的 Skill、MCP 服务和工具封装成应用，供用户直接使用或业务系统调用。</p>
+<p>以车联网安全分析为例，值班人员可以通过链接查询告警。业务系统也可以在企业详情页提供「智能分析」按钮，将当前选中的企业和时间范围直接传给同一个应用。</p>
+<span id="more"></span>
+
+<p>应用中心的接入设计参考了 <span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmRpZnkuYWkvemgvY2xvdWQvdXNlLWRpZnkvcHVibGlzaC9SRUFETUU=">Dify 的应用发布方式<i class="fa fa-external-link-alt"></i></span>。应用发布后，业务人员可以先通过 Web 页面验证分析结果，开发人员再根据现有系统的界面和交互需求，选择嵌入页面或调用 API。</p>
+<p>例如，同一辆车触发三次告警，按事件统计是 3 次，按车辆去重是 1 辆。业务人员可以在系统接入前用历史数据核对这两项指标，确定报表需要展示的内容。</p>
+<p><strong>应用中心复用袋鼠智能体已有的分析规则和执行能力。</strong></p>
+<p>告警分类和车辆去重规则可以写在 Skill 里，企业、车辆和告警数据由已接入的 MCP 服务提供。应用中心按业务需求组合这些能力，多个接入端可以共用同一套规则。</p>
+<p>应用运行时沿用袋鼠智能体的 Agent Harness，由它管理会话上下文、检查权限和调度工具。用户追问「这些车里，哪些上周也触发过告警」时，智能体可以根据上一轮的车辆清单查询上周的记录，无需用户重新输入车辆信息。</p>
+<h2 id="一、应用中心"><a href="#一、应用中心" class="headerlink" title="一、应用中心"></a>一、应用中心</h2><p>首页可以查看每个应用的草稿和生产版本，也可以创建、导入、复制或导出应用。</p>
+<p><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-22-09-43-t94rs7.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-22-09-43-t94rs7.png" alt="袋鼠智能体应用中心的应用列表和复制、导出入口"></a></p>
+<h2 id="二、创建或导入应用"><a href="#二、创建或导入应用" class="headerlink" title="二、创建或导入应用"></a>二、创建或导入应用</h2><ul>
+<li><strong>新建</strong>　填写应用名称和说明，选择固定运行目录。目录一旦选定，创建后就不能修改。</li>
+<li><strong>复制</strong>　复用已有应用的草稿，给副本另选运行目录。</li>
+<li><strong>导入</strong>　选择导出的应用包。遇到相同应用 ID，可以创建新副本，也可以覆盖现有草稿，保留原来的部署、Key 和会话。</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-22-09-41-g1wwpz.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-22-09-41-g1wwpz.png" alt="创建空白应用与导入已有应用的两种选择"></a></p>
+<h2 id="三、配置应用"><a href="#三、配置应用" class="headerlink" title="三、配置应用"></a>三、配置应用</h2><ul>
+<li><strong>系统提示词</strong>　写清分析范围、统计口径和输出格式。例如，分别统计告警次数和去重后的车辆数。</li>
+<li><strong>欢迎语和建议问题</strong>　告诉用户能做什么，放几个可以直接点击的问题，如「最近一周哪类告警最多？」</li>
+<li><strong>输入变量</strong>　定义企业名称、起止日期等参数，设置类型、默认值和是否必填。</li>
+<li><strong>可用能力</strong>　按需勾选本地的 Skill、MCP 服务、Agent 和工具。</li>
+<li><strong>模型和运行限制</strong>　选择执行模型、推理强度和权限模式，设置超时时间和最大轮次。</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-32-aGVvN6.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-32-aGVvN6.png" alt="袋鼠智能体应用配置中的建议问题、输入变量、执行模型和可用能力"></a></p>
+<p>值班人员只需查询告警时，应用可以只启用分析 Skill 和只读查询服务。测试团队需要发起监测时，可以复制该应用，在副本中单独启用监测工具。</p>
+<h2 id="四、发布管理"><a href="#四、发布管理" class="headerlink" title="四、发布管理"></a>四、发布管理</h2><p>保存草稿后，点击「预检并发布」生成版本，再选择是否立即部署到生产环境。部署后，已有会话保留历史消息，下一次追问使用新配置。</p>
+<p>发布管理支持为不同业务系统分别创建 API Key，便于按调用方查询日志或单独停用某个 Key。</p>
+<p><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-33-SZBxdi.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-33-SZBxdi.png" alt="应用中心发布管理中的草稿、生产版本和历史版本"></a></p>
+<h2 id="五、接入业务系统"><a href="#五、接入业务系统" class="headerlink" title="五、接入业务系统"></a>五、接入业务系统</h2><p>在「接入文档」里选择调用 Key、填写调试用户，就能获取接入地址和对应的开发文档。</p>
+<p><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-34-bgiLpa.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-34-bgiLpa.png" alt="应用中心的 Web App、JS SDK 和 API 接入说明"></a></p>
+<div class="app-access">
+<style>
+.app-access table { width: 100%; table-layout: fixed; }
+.app-access th:first-child { width: 22%; }
+.app-access th:last-child { width: 41%; }
+.app-access td { text-align: left; vertical-align: middle; }
+.app-access td img { margin: 0 auto; }
+@media (max-width: 560px) {
+  .app-access th, .app-access td { padding: 6px 4px; font-size: 13px; line-height: 1.6; }
+  .app-access th:first-child { width: 24%; }
+  .app-access th:last-child { width: 35%; }
+}
+</style>
+
+<table>
+<thead>
+<tr>
+<th>接入方式</th>
+<th>说明</th>
+<th>效果展示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Web App &#x2F; iframe</td>
+<td>通过链接直接打开对话页，或用 iframe 将同一页面嵌入原系统的「智能问答」菜单</td>
+<td><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-14-59szdb.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-14-59szdb.png" alt="Web App 与 iframe 接入效果"></a></td>
+</tr>
+<tr>
+<td>JS SDK</td>
+<td>在企业详情页加悬浮窗或侧边栏，边看数据边提问</td>
+<td><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-23-63dNXJ.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-23-63dNXJ.png" alt="JS SDK 侧边助手展开后，原页面的筛选条件和右侧对话同时可见"></a></td>
+</tr>
+<tr>
+<td>API</td>
+<td>复用业务系统自己的界面，把分析结果和图谱放在一起</td>
+<td><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-27-bRClIr.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-27-bRClIr.png" alt="API 接入后的分析页面与图谱看板"></a></td>
+</tr>
+</tbody></table>
+</div>
+
+<h3 id="JS-SDK-如何配合当前页面"><a href="#JS-SDK-如何配合当前页面" class="headerlink" title="JS SDK 如何配合当前页面"></a>JS SDK 如何配合当前页面</h3><p>用户已经选了企业和时间范围，页面就可以把这两个参数传给应用。展开侧边栏，直接问「哪类告警最多」就行。</p>
+<p>如果还需要助手填写表单或操作筛选项，可以在 JS SDK 接入时开启「网页操作」，并为应用和调用 Key 配置相应权限。</p>
+<p><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-22-nzkS6j.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-22-nzkS6j.png" alt="悬浮窗命令菜单中的网页操作和业务页面上的客户筛选表单"></a></p>
+<p>比如「把跟进优先级选成高，去掉已关闭记录，先别点运行筛选」。用户可以核对填好的条件，也可以随时停止操作。</p>
+<p><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-22-bVkDcp.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-17-22-bVkDcp.png" alt="网页操作执行时的控件标记、操作指针和停止按钮"></a></p>
+<h2 id="六、运行日志和监控"><a href="#六、运行日志和监控" class="headerlink" title="六、运行日志和监控"></a>六、运行日志和监控</h2><p><strong>运行日志</strong>用来查某一次对话。按时间、用户、版本或调用方筛选，就能回到原会话查看上下文。</p>
+<p><strong>监控</strong>用来看整体使用情况，包括请求量、成功率、活跃用户、响应耗时和 Token 用量。</p>
+<p><a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-35-RoAzoL.png"><img data-src="https://gcore.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-21-16-35-RoAzoL.png" alt="应用监控中的请求量、成功率、活跃用户、Token 用量和耗时分布"></a></p>
+<h2 id="七、总结与后续规划"><a href="#七、总结与后续规划" class="headerlink" title="七、总结与后续规划"></a>七、总结与后续规划</h2><p><strong>能力复用与快速接入</strong>　同一个应用可以同时供 Web App、企业详情页和分析看板使用。调整告警统计口径时，只需更新应用中的分析规则，各接入端无需分别维护。</p>
+<p><strong>网页操作</strong>　通过 JS SDK 接入并授权后，智能体可以汇总页面数据、操作页面控件。例如，找出当前列表中出现次数最多的告警类型，再筛选出该类型的记录。</p>
+<p><strong>后续规划</strong>　计划通过浏览器插件复用应用中心已发布的应用。在用户授权和浏览器允许的范围内，插件可为未接入 JS SDK 的网页提供内容总结、表单填写等功能。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1/" rel="tag"># 产品设计</a>
+              <a href="/tags/DataAgent/" rel="tag"># DataAgent</a>
+              <a href="/tags/Dify/" rel="tag"># Dify</a>
+              <a href="/tags/Agent-Harness/" rel="tag"># Agent Harness</a>
+              <a href="/tags/Skill/" rel="tag"># Skill</a>
+              <a href="/tags/MCP/" rel="tag"># MCP</a>
+              <a href="/tags/%E5%BA%94%E7%94%A8%E4%B8%AD%E5%BF%83/" rel="tag"># 应用中心</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/05/21/%E4%BB%8E%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1%E5%88%B0%E4%BC%81%E4%B8%9A%E7%9A%8424%E5%B0%8F%E6%97%B6%E5%9C%A8%E7%BA%BF%E5%91%98%E5%B7%A5/" rel="prev" title="从定时任务到企业的「24 小时在线员工」">
+                  <i class="fa fa-angle-left"></i> 从定时任务到企业的「24 小时在线员工」
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/24/%E4%BB%8E%20Muse%20%E5%88%B0%20WorkBuddy%EF%BC%8C%E5%B8%B8%E9%A9%BB%E5%9E%8B%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F/" rel="next" title="从 Muse 到 WorkBuddy，常驻型个人智能体有什么区别？">
+                  从 Muse 到 WorkBuddy，常驻型个人智能体有什么区别？ <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2016 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-star"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">FerryVip</span>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.min.js","integrity":"sha256-g2xji1rlE3KsGVClvuxTbcR0Kn2+wtQADSff2Tbb4zA="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js"></script>
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.3.0/mermaid.min.js","integrity":"sha256-9y71g5Lz/KLsHjB8uXwnkuWDtAMDSzD/HdIbqhJfTAI="}}</script>
+  <script src="/js/third-party/tags/mermaid.js"></script>
+
+
+
+  <script src="/js/third-party/pace.js"></script>
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"all","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js"></script>
+
+
+
+</body>
+</html>

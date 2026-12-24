@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 6.3.0">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha256-HtsXJanqjKTc8vVQjO4YMhiqFoXkfBsjBWcX91T1jr8=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-center-atom.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous"></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"strawferry.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.18.0","exturl":true,"sidebar":{"position":"right","width":320,"display":"post","padding":18,"offset":12},"copycode":{"enable":true,"show_result":true,"style":"mac"},"fold":{"enable":true,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":true,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="比较 Chromium 随主容器启动、按需启动进程和独立沙箱的资源差异，拆解 Playwright 控制、实时画面、人工接管、账号校验和浏览器资料恢复的流程。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="云浏览器在常驻型 AI智能体中如何设计">
+<meta property="og:url" content="https://strawferry.github.io/2026/12/24/%E4%BA%91%E6%B5%8F%E8%A7%88%E5%99%A8%E5%9C%A8%E5%B8%B8%E9%A9%BB%E5%9E%8B%20AI%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%AD%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1/index.html">
+<meta property="og:site_name" content="FerryVip&#39;s Blog">
+<meta property="og:description" content="比较 Chromium 随主容器启动、按需启动进程和独立沙箱的资源差异，拆解 Playwright 控制、实时画面、人工接管、账号校验和浏览器资料恢复的流程。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-45-CxfwlD.png">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-46-Yw7RUC.png">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-47-WcCJyV.png">
+<meta property="article:published_time" content="2026-12-24T02:07:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T06:05:52.780Z">
+<meta property="article:author" content="FerryVip">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="云浏览器">
+<meta property="article:tag" content="OpenSandbox">
+<meta property="article:tag" content="Playwright">
+<meta property="article:tag" content="Chromium">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="产品设计">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-45-CxfwlD.png">
+
+
+<link rel="canonical" href="https://strawferry.github.io/2026/12/24/%E4%BA%91%E6%B5%8F%E8%A7%88%E5%99%A8%E5%9C%A8%E5%B8%B8%E9%A9%BB%E5%9E%8B%20AI%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%AD%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://strawferry.github.io/2026/12/24/%E4%BA%91%E6%B5%8F%E8%A7%88%E5%99%A8%E5%9C%A8%E5%B8%B8%E9%A9%BB%E5%9E%8B%20AI%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%AD%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1/","path":"2026/12/24/云浏览器在常驻型 AI智能体中如何设计/","title":"云浏览器在常驻型 AI智能体中如何设计"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>云浏览器在常驻型 AI智能体中如何设计 | FerryVip's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-88853535-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-88853535-1","only_pageview":false}</script>
+  <script src="/js/third-party/analytics/google-analytics.js"></script>
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "kt6ijw4ygg");
+  </script>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">FerryVip's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术分享</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="home fa-fw"></i>首页</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="archive fa-fw"></i>归档<span class="badge">46</span></a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%B5%8F%E8%A7%88%E5%99%A8%E6%94%BE%E5%9C%A8%E5%93%AA%E4%B8%80%E5%B1%82"><span class="nav-number">1.</span> <span class="nav-text">一、浏览器放在哪一层</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%80%E5%A5%97%E6%B5%8F%E8%A7%88%E5%99%A8%EF%BC%8C%E4%B8%A4%E6%9D%A1%E6%8E%A7%E5%88%B6%E9%80%9A%E9%81%93"><span class="nav-number">2.</span> <span class="nav-text">二、一套浏览器，两条控制通道</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9C%8D%E5%8A%A1%E6%80%8E%E4%B9%88%E6%93%8D%E4%BD%9C%E9%A1%B5%E9%9D%A2"><span class="nav-number">2.1.</span> <span class="nav-text">自动化服务怎么操作页面</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8%E6%88%B7%E6%80%8E%E4%B9%88%E6%9F%A5%E7%9C%8B%E5%92%8C%E6%8E%A5%E7%AE%A1"><span class="nav-number">2.2.</span> <span class="nav-text">用户怎么查看和接管</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%BB%8E%E5%88%9B%E5%BB%BA%E4%BC%9A%E8%AF%9D%E5%88%B0%E7%AC%AC%E4%B8%80%E6%AC%A1%E5%8F%AF%E6%93%8D%E4%BD%9C"><span class="nav-number">3.</span> <span class="nav-text">三、从创建会话到第一次可操作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%BA%BA%E5%B7%A5%E6%8E%A5%E7%AE%A1%E5%92%8C%E4%BA%A4%E8%BF%98%EF%BC%8C%E6%80%8E%E6%A0%B7%E9%81%BF%E5%85%8D%E5%90%8C%E6%97%B6%E6%93%8D%E4%BD%9C"><span class="nav-number">4.</span> <span class="nav-text">四、人工接管和交还，怎样避免同时操作</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A5%E7%AE%A1%E5%89%8D"><span class="nav-number">4.1.</span> <span class="nav-text">接管前</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A5%E7%AE%A1%E4%B8%AD"><span class="nav-number">4.2.</span> <span class="nav-text">接管中</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E8%BF%98%E5%90%8E"><span class="nav-number">4.3.</span> <span class="nav-text">交还后</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%B5%8F%E8%A7%88%E5%99%A8%E5%9B%9E%E6%94%B6%E4%BB%A5%E5%90%8E%EF%BC%8C%E7%99%BB%E5%BD%95%E7%8A%B6%E6%80%81%E6%80%8E%E4%B9%88%E6%81%A2%E5%A4%8D"><span class="nav-number">5.</span> <span class="nav-text">五、浏览器回收以后，登录状态怎么恢复</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%8F%AF%E4%BB%A5%E5%85%B3%E9%97%AD%E6%B5%8F%E8%A7%88%E5%99%A8"><span class="nav-number">6.</span> <span class="nav-text">六、什么时候可以关闭浏览器</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="FerryVip"
+      src="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2023-08-20/icon-11-57-fa4iZT.jpg">
+  <p class="site-author-name" itemprop="name">FerryVip</p>
+  <div class="site-description" itemprop="description">好好过一生</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">46</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">36</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3N0cmF3ZmVycnk=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;strawferry"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly94aWFvaG9uZ3NodXNoYXJlLm9ubGluZQ==" title="Share工具 → https:&#x2F;&#x2F;xiaohongshushare.online"><i class="fa fa-link fa-fw"></i>Share工具</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC8="><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://strawferry.github.io/2026/12/24/%E4%BA%91%E6%B5%8F%E8%A7%88%E5%99%A8%E5%9C%A8%E5%B8%B8%E9%A9%BB%E5%9E%8B%20AI%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%AD%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2023-08-20/icon-11-57-fa4iZT.jpg">
+      <meta itemprop="name" content="FerryVip">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="FerryVip's Blog">
+      <meta itemprop="description" content="好好过一生">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="云浏览器在常驻型 AI智能体中如何设计 | FerryVip's Blog">
+      <meta itemprop="description" content="比较 Chromium 随主容器启动、按需启动进程和独立沙箱的资源差异，拆解 Playwright 控制、实时画面、人工接管、账号校验和浏览器资料恢复的流程。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          云浏览器在常驻型 AI智能体中如何设计
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-12-24 10:07:00 / 修改时间：14:05:52" itemprop="dateCreated datePublished" datetime="2026-12-24T10:07:00+08:00">2026-12-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-Agent/" itemprop="url" rel="index"><span itemprop="name">AI Agent</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">比较 Chromium 随主容器启动、按需启动进程和独立沙箱的资源差异，拆解 Playwright 控制、实时画面、人工接管、账号校验和浏览器资料恢复的流程。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>浏览器要不要单独做成一个 Docker 镜像？这个问题可以拆开看。把 Chromium 装进镜像，增加的是镜像体积和拉取时间。把 Chromium 启动起来，才会有浏览器进程、渲染进程和页面持续占用资源。</p>
+<p>所以，即使浏览器和智能体打包在同一个镜像里，也可以等到需要时再启动。单独部署浏览器之后，可以分别设置资源上限和回收时间，还能单独控制谁可以访问已经登录的页面。</p>
+<span id="more"></span>
+
+<h2 id="一、浏览器放在哪一层"><a href="#一、浏览器放在哪一层" class="headerlink" title="一、浏览器放在哪一层"></a>一、浏览器放在哪一层</h2><p>在<a href="/2026/12/24/%E5%B8%B8%E9%A9%BB%E5%9E%8B%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" title="常驻型 AI 智能体的架构设计">上一篇的整体架构</a>里，我把代码沙箱和浏览器沙箱分开了。落到部署上，有下面几种做法。</p>
+<table>
+<thead>
+<tr>
+<th>部署方式</th>
+<th>资源占用</th>
+<th>主要取舍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>随主容器一起启动</td>
+<td>每个运行中的主容器都有浏览器进程</td>
+<td>第一次调用等待短，空闲时仍占内存</td>
+</tr>
+<tr>
+<td>同一容器，按需启动进程</td>
+<td>浏览器退出后释放进程内存，镜像层仍在</td>
+<td>部署简单，浏览器与代码共用容器的资源限制和文件访问边界</td>
+</tr>
+<tr>
+<td>独立镜像，按需创建沙箱</td>
+<td>只为活跃会话分配浏览器资源</td>
+<td>能单独限额、回收和升级，多了调度、挂载和远程连接的时间</td>
+</tr>
+<tr>
+<td>独立服务，预留空闲实例</td>
+<td>持续为预热容量付费</td>
+<td>可缩短排队和启动时间，需要控制空闲数量和清理成本</td>
+</tr>
+</tbody></table>
+<p><span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmRvY2tlci5jb20vZW5naW5lL3N0b3JhZ2UvZHJpdmVycy8=">Docker 镜像层可以在同一台宿主机上共享<i class="fa fa-external-link-alt"></i></span>。把浏览器拆成独立镜像，节省了代码节点上用不到的依赖。如果两种方案都按需运行相同数量的 Chromium，拆分本身能省下的进程内存就很有限。</p>
+<p>对我来说，更重要的区别是权限。代码沙箱如果既能读取浏览器资料目录，又能访问调试端口，限制智能体只能调用几个指定的浏览器工具，实际作用就很小。</p>
+<h2 id="二、一套浏览器，两条控制通道"><a href="#二、一套浏览器，两条控制通道" class="headerlink" title="二、一套浏览器，两条控制通道"></a>二、一套浏览器，两条控制通道</h2><p><span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL29wZW5zYW5kYm94LWdyb3VwL09wZW5TYW5kYm94L2Jsb2IvbWFpbi9kb2NzL2V4YW1wbGVzL2Nocm9tZS5tZA==">OpenSandbox 的 Chrome 示例<i class="fa fa-external-link-alt"></i></span>提供了两个端口。9222 用于 Chrome DevTools Protocol，也就是 CDP。5901 用于 VNC，连接的是浏览器所在的虚拟桌面。</p>
+<p>基于这两个接口，我会在浏览器前面增加一个会话管理服务，分别管理自动化连接和用户接管连接。</p>
+<p><img data-src="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-45-CxfwlD.png" alt="云浏览器架构。自动化服务和用户操作的是同一个 Chromium 实例"></p>
+<h3 id="自动化服务怎么操作页面"><a href="#自动化服务怎么操作页面" class="headerlink" title="自动化服务怎么操作页面"></a>自动化服务怎么操作页面</h3><p>模型提出打开页面、读取内容、点击、输入等动作。自动化服务校验动作后，通过 Playwright 执行，再返回页面变化、当前地址、可操作元素和必要的截图。</p>
+<p>现有的 Chromium 进程可以用 <span class="exturl" data-url="aHR0cHM6Ly9wbGF5d3JpZ2h0LmRldi9kb2NzL2FwaS9jbGFzcy1icm93c2VydHlwZSNicm93c2VyLXR5cGUtY29ubmVjdC1vdmVyLWNkcA==">connectOverCDP<i class="fa fa-external-link-alt"></i></span> 接入。这个接口只支持 Chromium 系浏览器，Playwright 官方也说明它对部分能力的支持弱于原生协议。需要完整的 Playwright 功能时，可以改用配套的 BrowserServer 和 connect，并检查客户端与服务端版本。</p>
+<p>每次返回页面信息时，服务端同时生成一份页面快照编号。后续动作要带上会话 ID、标签页 ID、快照编号和目标元素。发生跳转、切换标签页或页面重新渲染后，执行前要重新定位和校验目标。找不到唯一匹配项就重新读取页面，避免拿旧截图的坐标继续点击。</p>
+<h3 id="用户怎么查看和接管"><a href="#用户怎么查看和接管" class="headerlink" title="用户怎么查看和接管"></a>用户怎么查看和接管</h3><p>浏览器以有界面模式运行在虚拟显示器里。用户在网页上通过 <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL25vdm5jL25vVk5D">noVNC<i class="fa fa-external-link-alt"></i></span> 查看画面，接管网关负责验证身份，把 WebSocket 连接转到沙箱内的 VNC 服务。</p>
+<p>用户只想看进度时，网关只转发画面，丢弃键盘、鼠标和剪贴板输入。选择接管以后，网关再开放当前用户的输入权限。两条通道都使用短期授权，调试端口和桌面端口只对对应的内部服务开放。</p>
+<p>这里还要注意 <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL29wZW5zYW5kYm94LWdyb3VwL09wZW5TYW5kYm94L2Jsb2IvbWFpbi9leGFtcGxlcy9jaHJvbWUvY2hyb21lLnNo">OpenSandbox 的 Chrome 启动脚本<i class="fa fa-external-link-alt"></i></span>。示例里使用了临时资料目录和 <code>--no-sandbox</code> 参数。实际对外访问网页时，我会使用非特权用户，按<span class="exturl" data-url="aHR0cHM6Ly9wbGF5d3JpZ2h0LmRldi9kb2NzL2RvY2tlcg==">浏览器隔离要求<i class="fa fa-external-link-alt"></i></span>配置运行环境，启用 Chromium 自身的沙箱，资料目录另外挂载。</p>
+<h2 id="三、从创建会话到第一次可操作"><a href="#三、从创建会话到第一次可操作" class="headerlink" title="三、从创建会话到第一次可操作"></a>三、从创建会话到第一次可操作</h2><p>前端点开云浏览器，有时能看到桌面，智能体却还不能操作。因为桌面服务、浏览器调试接口和目标页面有各自的就绪条件。</p>
+<ol>
+<li><strong>申请会话。</strong> 根据用户、工作区和账号找到浏览器资料 ID。先申请独占使用权，再创建本次会话 ID，记录当前控制方和授权版本。</li>
+<li><strong>分配沙箱。</strong> OpenSandbox 创建浏览器容器，挂载指定的资料卷和本次任务的下载目录，依次启动虚拟显示器、Chromium 和远程连接服务。</li>
+<li><strong>分别检查连接。</strong> 自动化端需要能列出并连接目标标签页，查看端需要能读到第一帧有效画面。两项状态分别返回给前端。</li>
+<li><strong>校验页面。</strong> 检查目标网站、当前登录账号和页面是否可操作。账号失效就进入「等待登录」，账号不一致就暂停并提示切换。</li>
+</ol>
+<p>这样前端可以分别展示「正在分配环境」「正在连接浏览器」「等待登录」和「可操作」。画面连接失败时允许用户单独重连，避免重复创建浏览器，丢掉刚才的页面。</p>
+<h2 id="四、人工接管和交还，怎样避免同时操作"><a href="#四、人工接管和交还，怎样避免同时操作" class="headerlink" title="四、人工接管和交还，怎样避免同时操作"></a>四、人工接管和交还，怎样避免同时操作</h2><p><span class="exturl" data-url="aHR0cHM6Ly9oZWxwLm9wZW5haS5jb20vZW4vYXJ0aWNsZXMvMjAwMDEyODAtdXNpbmctY2xvdWQtYnJvd3Nlci1pbi1jaGF0Z3B0">ChatGPT 云浏览器<i class="fa fa-external-link-alt"></i></span>支持用户直接接管浏览器完成登录，后续任务可以在授权仍然有效时复用登录状态。自己实现这部分，我会把「查看」「接管」「交还」分成三个操作。</p>
+<p><img data-src="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-46-Yw7RUC.png" alt="控制权交接时序。接管和交还都要先撤销上一方的输入权限"></p>
+<h3 id="接管前"><a href="#接管前" class="headerlink" title="接管前"></a>接管前</h3><p>用户主动点击接管，或者智能体请求用户处理，都会让会话进入「正在切换」。服务端更新控制权版本，拒绝旧版本的命令，取消尚未发出的输入。已经送到浏览器的操作，要等它返回或核实结果。</p>
+<p>只在前端把按钮置灰还不够。控制代理要能断开旧的调试连接，接管网关也要拒绝旧页面发来的输入。两端共用同一份控制权记录，同一时间只允许一方写入。</p>
+<h3 id="接管中"><a href="#接管中" class="headerlink" title="接管中"></a>接管中</h3><p>界面固定展示当前域名、账号提示、控制方和「交还给智能体」按钮。用户直接在远程页面输入密码和验证码。敏感输入期间暂停向模型发送截图、页面文本及输入事件，同时停用录屏、剪贴板同步和调试日志中的内容采集。</p>
+<p>如果用户关闭页面或网络中断，会话进入「等待重连」。在保留期限内可以重新验证身份后接管。到期仍未交还，就保存可恢复的进度，关闭浏览器，任务保持暂停。</p>
+<h3 id="交还后"><a href="#交还后" class="headerlink" title="交还后"></a>交还后</h3><p>网关撤销用户输入权限，自动化服务重新读取当前标签页、网址、登录账号和页面状态。用户在接管期间可能已经完成原来的步骤，需要先核对结果，再决定下一步。</p>
+<p><strong>交还控制权和批准外部操作是两项授权。</strong> 页面内容、执行账号或者待提交的参数发生变化，原来的审批都需要重新核对。</p>
+<h2 id="五、浏览器回收以后，登录状态怎么恢复"><a href="#五、浏览器回收以后，登录状态怎么恢复" class="headerlink" title="五、浏览器回收以后，登录状态怎么恢复"></a>五、浏览器回收以后，登录状态怎么恢复</h2><p>任务记录只需要保存浏览器资料的引用。Cookie、站点存储和完整的用户资料目录都要按凭证管理，限制访问、加密保存，并提供清除入口。</p>
+<table>
+<thead>
+<tr>
+<th>保留方式</th>
+<th>能够恢复的内容</th>
+<th>需要注意的限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9wbGF5d3JpZ2h0LmRldi9kb2NzL2F1dGg=">Playwright storageState<i class="fa fa-external-link-alt"></i></span></td>
+<td>Cookie、localStorage，可选保存 IndexedDB</td>
+<td>不自动保存 sessionStorage，也不包含打开的页面和运行中的脚本</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9wbGF5d3JpZ2h0LmRldi9kb2NzL2FwaS9jbGFzcy1icm93c2VydHlwZSNicm93c2VyLXR5cGUtbGF1bmNoLXBlcnNpc3RlbnQtY29udGV4dA==">Chromium 用户资料目录<i class="fa fa-external-link-alt"></i></span></td>
+<td>浏览器保存在目录中的站点数据和用户设置</td>
+<td>同一目录不能同时启动多个浏览器实例，迁移时要检查版本和系统密钥依赖</td>
+</tr>
+<tr>
+<td>保留原浏览器进程</td>
+<td>当前标签页、页面内存和仍然有效的连接</td>
+<td>持续占用资源，网站会话仍可能过期</td>
+</tr>
+</tbody></table>
+<p><span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmJyb3dzZXJiYXNlLmNvbS9wbGF0Zm9ybS9icm93c2VyL2NvcmUtZmVhdHVyZXMvY29udGV4dHM=">Browserbase 的 Contexts<i class="fa fa-external-link-alt"></i></span> 把可复用的浏览器资料和一次浏览器会话分开管理。它保留 Cookie、localStorage、IndexedDB 等数据，同时明确排除了普通 HTTP 缓存和 sessionStorage。这个区别值得参考，产品里最好直接告诉用户会保存哪些数据。</p>
+<p><img data-src="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-47-WcCJyV.png" alt="浏览器资料的加载、校验和释放。账号不匹配时先停止自动操作"></p>
+<p>我会给每份浏览器资料分配独立的 profileId。创建会话时先锁定这份资料。结束会话时，等浏览器退出、卷卸载完成后再释放锁。锁超时但旧进程还在时，要先隔离原实例，防止两边同时写入。</p>
+<p><strong>恢复登录状态和恢复任务进度也要分开。</strong> 前者需要网站仍然认可当前会话，后者取决于上次完成了哪一步。恢复后先检查账号，再读取任务检查点和外部回执。保留了 Cookie，也不能据此判断上一次操作已经成功。</p>
+<h2 id="六、什么时候可以关闭浏览器"><a href="#六、什么时候可以关闭浏览器" class="headerlink" title="六、什么时候可以关闭浏览器"></a>六、什么时候可以关闭浏览器</h2><p>我会把文件交付放在浏览器关闭之前处理。<span class="exturl" data-url="aHR0cHM6Ly9wbGF5d3JpZ2h0LmRldi9kb2NzL2Rvd25sb2Fkcw==">Playwright 管理的临时下载文件<i class="fa fa-external-link-alt"></i></span>会在浏览器上下文关闭时删除。远程执行时，容器里的路径也不能直接当成用户的下载地址。</p>
+<p>下载结束后，文件服务把产物保存到当前工作区，校验大小和完整性，写入文件 ID。确认没有未完成的写入和人工接管后，再关闭浏览器、卸载资料卷、释放租约，最后销毁沙箱。</p>
+<p>评估是否需要预热，我会分别记录<strong>分配沙箱到首帧画面、分配沙箱到首次可操作、用户点击接管到能够输入</strong>这三段时间，再看每个活跃会话的内存、空闲占用和画面传输流量。</p>
+<p>第一段慢，优先看镜像、调度和虚拟桌面。第二段慢，拆开检查资料加载、页面连接和账号校验。第三段慢，就检查控制权交接和连接建立的耗时。只有启动环境占了主要等待时间，增加预热实例才有明显价值。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/%E4%BA%91%E6%B5%8F%E8%A7%88%E5%99%A8/" rel="tag"># 云浏览器</a>
+              <a href="/tags/OpenSandbox/" rel="tag"># OpenSandbox</a>
+              <a href="/tags/Playwright/" rel="tag"># Playwright</a>
+              <a href="/tags/Chromium/" rel="tag"># Chromium</a>
+              <a href="/tags/Docker/" rel="tag"># Docker</a>
+              <a href="/tags/%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1/" rel="tag"># 产品设计</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/24/%E5%B8%B8%E9%A9%BB%E5%9E%8B%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" rel="prev" title="常驻型 AI 智能体的架构设计">
+                  <i class="fa fa-angle-left"></i> 常驻型 AI 智能体的架构设计
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2016 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-star"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">FerryVip</span>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.min.js","integrity":"sha256-g2xji1rlE3KsGVClvuxTbcR0Kn2+wtQADSff2Tbb4zA="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js"></script>
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.3.0/mermaid.min.js","integrity":"sha256-9y71g5Lz/KLsHjB8uXwnkuWDtAMDSzD/HdIbqhJfTAI="}}</script>
+  <script src="/js/third-party/tags/mermaid.js"></script>
+
+
+
+  <script src="/js/third-party/pace.js"></script>
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"all","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js"></script>
+
+
+
+</body>
+</html>

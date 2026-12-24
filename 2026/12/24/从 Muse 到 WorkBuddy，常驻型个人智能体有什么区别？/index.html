@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 6.3.0">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha256-HtsXJanqjKTc8vVQjO4YMhiqFoXkfBsjBWcX91T1jr8=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-center-atom.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous"></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"strawferry.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.18.0","exturl":true,"sidebar":{"position":"right","width":320,"display":"post","padding":18,"offset":12},"copycode":{"enable":true,"show_result":true,"style":"mac"},"fold":{"enable":true,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":true,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="对比 Muse、Grok Bot、OpenAI dots、Cue、Manus、Perplexity Computer 和国内四款智能体，分析执行位置、工作环境归属、任务触发、审批与停止机制。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从 Muse 到 WorkBuddy，常驻型个人智能体有什么区别？">
+<meta property="og:url" content="https://strawferry.github.io/2026/12/24/%E4%BB%8E%20Muse%20%E5%88%B0%20WorkBuddy%EF%BC%8C%E5%B8%B8%E9%A9%BB%E5%9E%8B%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F/index.html">
+<meta property="og:site_name" content="FerryVip&#39;s Blog">
+<meta property="og:description" content="对比 Muse、Grok Bot、OpenAI dots、Cue、Manus、Perplexity Computer 和国内四款智能体，分析执行位置、工作环境归属、任务触发、审批与停止机制。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-38-zUZ5V8.png">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-39-QAdGsP.png">
+<meta property="article:published_time" content="2026-12-24T02:05:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T02:39:58.013Z">
+<meta property="article:author" content="FerryVip">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="产品设计">
+<meta property="article:tag" content="个人智能体">
+<meta property="article:tag" content="Muse">
+<meta property="article:tag" content="Grok Bot">
+<meta property="article:tag" content="OpenAI dots">
+<meta property="article:tag" content="Manus">
+<meta property="article:tag" content="WorkBuddy">
+<meta property="article:tag" content="OpenClaw">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-38-zUZ5V8.png">
+
+
+<link rel="canonical" href="https://strawferry.github.io/2026/12/24/%E4%BB%8E%20Muse%20%E5%88%B0%20WorkBuddy%EF%BC%8C%E5%B8%B8%E9%A9%BB%E5%9E%8B%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F/">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://strawferry.github.io/2026/12/24/%E4%BB%8E%20Muse%20%E5%88%B0%20WorkBuddy%EF%BC%8C%E5%B8%B8%E9%A9%BB%E5%9E%8B%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F/","path":"2026/12/24/从 Muse 到 WorkBuddy，常驻型个人智能体有什么区别？/","title":"从 Muse 到 WorkBuddy，常驻型个人智能体有什么区别？"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>从 Muse 到 WorkBuddy，常驻型个人智能体有什么区别？ | FerryVip's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-88853535-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-88853535-1","only_pageview":false}</script>
+  <script src="/js/third-party/analytics/google-analytics.js"></script>
+
+
+
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "kt6ijw4ygg");
+  </script>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">FerryVip's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">技术分享</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="home fa-fw"></i>首页</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="archive fa-fw"></i>归档<span class="badge">46</span></a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="user fa-fw"></i>关于</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%B8%B8%E9%A9%BB%E5%9E%8B%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E3%80%8C%E5%B8%B8%E9%A9%BB%E3%80%8D%E6%8C%87%E4%BB%80%E4%B9%88"><span class="nav-number">1.</span> <span class="nav-text">一、常驻型个人智能体的「常驻」指什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%9B%BD%E5%A4%96%E5%87%A0%E6%AC%BE%E4%BA%A7%E5%93%81%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-number">2.</span> <span class="nav-text">二、国外几款产品的区别</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%99%BA%E8%83%BD%E4%BD%93%E5%92%8C%E4%BA%91%E7%94%B5%E8%84%91%E7%9A%84%E5%AF%B9%E5%BA%94%E5%85%B3%E7%B3%BB"><span class="nav-number">2.1.</span> <span class="nav-text">智能体和云电脑的对应关系</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%9B%BD%E5%86%85%E4%BA%A7%E5%93%81%EF%BC%8C%E5%85%88%E7%9C%8B%E8%BF%90%E8%A1%8C%E4%BD%8D%E7%BD%AE"><span class="nav-number">3.</span> <span class="nav-text">三、国内产品，先看运行位置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%BE%E5%9C%A8%E4%B8%80%E8%B5%B7%E7%9C%8B%EF%BC%8C%E5%93%AA%E4%BA%9B%E5%B7%AE%E5%BC%82%E4%BC%9A%E5%BD%B1%E5%93%8D%E4%BD%BF%E7%94%A8"><span class="nav-number">3.1.</span> <span class="nav-text">放在一起看，哪些差异会影响使用</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E5%AE%9A%E6%97%B6%E3%80%81%E5%BF%83%E8%B7%B3%E3%80%81%E4%BA%8B%E4%BB%B6%E5%92%8C%E8%87%AA%E4%B8%BB%E8%B7%9F%E8%BF%9B"><span class="nav-number">4.</span> <span class="nav-text">四、定时、心跳、事件和自主跟进</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%8E%88%E6%9D%83%E5%92%8C%E6%9A%82%E5%81%9C%EF%BC%8C%E5%85%B7%E4%BD%93%E7%AE%A1%E5%88%B0%E5%93%AA%E4%B8%80%E6%AD%A5"><span class="nav-number">5.</span> <span class="nav-text">五、授权和暂停，具体管到哪一步</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Muse-%E6%8A%8A%E6%89%A7%E8%A1%8C%E5%92%8C%E6%8E%88%E6%9D%83%E5%88%86%E5%BC%80"><span class="nav-number">5.1.</span> <span class="nav-text">Muse 把执行和授权分开</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E5%90%8C%E4%BA%A7%E5%93%81%E7%9A%84%E7%A1%AE%E8%AE%A4%E5%92%8C%E5%81%9C%E6%AD%A2%E8%8C%83%E5%9B%B4"><span class="nav-number">5.2.</span> <span class="nav-text">不同产品的确认和停止范围</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E4%B8%8A%E5%80%BC%E5%BE%97%E5%80%9F%E9%89%B4%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="nav-number">6.</span> <span class="nav-text">六、产品设计上值得借鉴的地方</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="FerryVip"
+      src="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2023-08-20/icon-11-57-fa4iZT.jpg">
+  <p class="site-author-name" itemprop="name">FerryVip</p>
+  <div class="site-description" itemprop="description">好好过一生</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">46</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">36</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL3N0cmF3ZmVycnk=" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;strawferry"><i class="fab fa-github fa-fw"></i>GitHub</span>
+      </span>
+      <span class="links-of-author-item">
+        <span class="exturl" data-url="aHR0cHM6Ly94aWFvaG9uZ3NodXNoYXJlLm9ubGluZQ==" title="Share工具 → https:&#x2F;&#x2F;xiaohongshushare.online"><i class="fa fa-link fa-fw"></i>Share工具</span>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <span class="exturl cc-opacity" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC8="><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://strawferry.github.io/2026/12/24/%E4%BB%8E%20Muse%20%E5%88%B0%20WorkBuddy%EF%BC%8C%E5%B8%B8%E9%A9%BB%E5%9E%8B%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2023-08-20/icon-11-57-fa4iZT.jpg">
+      <meta itemprop="name" content="FerryVip">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="FerryVip's Blog">
+      <meta itemprop="description" content="好好过一生">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="从 Muse 到 WorkBuddy，常驻型个人智能体有什么区别？ | FerryVip's Blog">
+      <meta itemprop="description" content="对比 Muse、Grok Bot、OpenAI dots、Cue、Manus、Perplexity Computer 和国内四款智能体，分析执行位置、工作环境归属、任务触发、审批与停止机制。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          从 Muse 到 WorkBuddy，常驻型个人智能体有什么区别？
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-12-24 10:05:00 / 修改时间：10:39:58" itemprop="dateCreated datePublished" datetime="2026-12-24T10:05:00+08:00">2026-12-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI-Agent/" itemprop="url" rel="index"><span itemprop="name">AI Agent</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">对比 Muse、Grok Bot、OpenAI dots、Cue、Manus、Perplexity Computer 和国内四款智能体，分析执行位置、工作环境归属、任务触发、审批与停止机制。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>Grok Bot 和 Cue 都可以创建多个智能体。同一账号下的多个 Grok Bot 共用一台云电脑，文件和浏览器登录状态也可以共用。Cue 给每个智能体分配自己的电脑、邮箱和电话号码。</p>
+<p>同样是点一下「新建智能体」，一个增加了分工角色，另一个还增加了独立的工作环境和对外身份。这是我在对比几款常驻型个人智能体时，觉得最值得先弄清楚的地方。</p>
+<h2 id="一、常驻型个人智能体的「常驻」指什么"><a href="#一、常驻型个人智能体的「常驻」指什么" class="headerlink" title="一、常驻型个人智能体的「常驻」指什么"></a>一、常驻型个人智能体的「常驻」指什么</h2><p>我把用户离开对话后，仍能保留身份和工作状态，按计划、外部事件或已有目标继续工作的智能体，归到这一类。</p>
+<p>从产品上看，有三个地方可以分开比较。</p>
+<ul>
+<li><strong>身份</strong>　长期保留的是用户的偏好、智能体自己的配置，还是一套能独立收发消息的账号？</li>
+<li><strong>环境</strong>　文件和登录状态保存在什么位置？多个智能体之间能共享到什么程度？</li>
+<li><strong>任务</strong>　用户离开后谁来触发任务？遇到权限确认时，任务停在哪里，用户从哪里继续？</li>
+</ul>
+<p>下文依据截至 2026 年 12 月 24 日的产品介绍和帮助文档整理。表格列的是各家明确说明的能力，未列出的功能不据此判断为不支持。不同套餐、地区和客户端的开放范围会有差异。</p>
+<h2 id="二、国外几款产品的区别"><a href="#二、国外几款产品的区别" class="headerlink" title="二、国外几款产品的区别"></a>二、国外几款产品的区别</h2><table>
+<thead>
+<tr>
+<th>产品</th>
+<th>工作环境和身份</th>
+<th>用户怎样参与</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9hYm91dC5mYi5jb20vbmV3cy8yMDI2LzA5L2ludHJvZHVjaW5nLW11c2UtcGVyc29uYWwtYWktYWdlbnQv">Meta Muse<i class="fa fa-external-link-alt"></i></span></td>
+<td>每位用户有专属的 Muse Secure VM 和浏览器</td>
+<td>通过 Muse 或 WhatsApp 沟通，必要时确认外部操作</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9ncm9rLmNvbS9oZWxwL3Byb2R1Y3RzLWFuZC1tb2RlbHMvd2hhdC1pcy1ncm9rLWJvdA==">Grok Bot<i class="fa fa-external-link-alt"></i></span></td>
+<td>同一账号的多个 Bot 共享持久化云电脑</td>
+<td>可以定时运行，由已连接应用的事件触发，也可以在 Bot 之间交接</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9vcGVuYWkuY29tL2luZGV4L2ludHJvZHVjaW5nLWRvdHMv">OpenAI dots<i class="fa fa-external-link-alt"></i></span></td>
+<td>dot 有自己的云电脑，经许可还可连接用户设备</td>
+<td>从 ChatGPT、Slack 或 Teams 沟通，可以打开云电脑查看进展</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9jdWUuaW0v">Cue by Manus<i class="fa fa-external-link-alt"></i></span></td>
+<td>每个智能体有自己的电脑、邮箱、电话和钱包</td>
+<td>在群聊中分工，可以分别控制访问权限</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9tYW51cy5pbS9lbi9ibG9nL2ludHJvZHVjaW5nLW1hbnVzLTItMA==">Manus<i class="fa fa-external-link-alt"></i></span></td>
+<td>项目可选用独立的 Cloud Computer</td>
+<td>Automations 支持时间和外部事件触发</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly93d3cucGVycGxleGl0eS5haS9lbi1HQi9jaGFuZ2Vsb2cvYXV0b21hdGlvbnMtaW5saW5lLXZpc3VhbGl6YXRpb25zLWFuZC1ncHQtNi0xLXNvbA==">Perplexity Computer<i class="fa fa-external-link-alt"></i></span></td>
+<td>网页端的自动化可使用记忆、技能、连接器和前次执行结果</td>
+<td>可按计划或应用事件运行，重要操作前暂停复核</td>
+</tr>
+</tbody></table>
+<h3 id="智能体和云电脑的对应关系"><a href="#智能体和云电脑的对应关系" class="headerlink" title="智能体和云电脑的对应关系"></a>智能体和云电脑的对应关系</h3><p><img data-src="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-38-zUZ5V8.png" alt="Grok Bot 和 Cue 公开的工作环境共享方式"></p>
+<p><span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmdyb2suY29tL2dyb2stYm90L2ZhcQ==">Grok Bot 的说明<i class="fa fa-external-link-alt"></i></span>里有一个容易忽略的细节。每个 Bot 有自己的屏幕，可以并行工作。角色记忆和对话各自保留，文件和浏览器会话却可以共享。用户看到两个不同的操作画面，背后可能用的是同一个已登录账号。</p>
+<p><span class="exturl" data-url="aHR0cHM6Ly9tYW51cy5pbS9lbi9ibG9nL2ludHJvZHVjaW5nLW1hbnVzLTItMA==">Cue 和 Manus<i class="fa fa-external-link-alt"></i></span> 共用底层基础设施，产品里管理资源的方式有所不同。Manus 可以给项目配置云电脑，Cue 将电脑和通信身份配置给智能体。前者可以按项目管理环境，后者需要同时管理每个智能体能用哪些账号、能代表谁对外联系。</p>
+<p>这几种产品公开的是工作环境的归属。至于底层分配了几台物理机、空闲时是否保存内存并关机，仅凭产品里的「云电脑」无法判断。</p>
+<h2 id="三、国内产品，先看运行位置"><a href="#三、国内产品，先看运行位置" class="headerlink" title="三、国内产品，先看运行位置"></a>三、国内产品，先看运行位置</h2><p>国内几款产品都提供了移动端或聊天入口。区别比较大的是，选定一个入口以后，任务还能交给哪些设备执行。</p>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th>可以选择的执行环境</th>
+<th>主要区别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly93d3cud29ya2J1ZGR5LmNuL2RvY3Mvd29ya2J1ZGR5bWluaS9xdWljay1zdGFydC9PdmVydmlldw==">WorkBuddy<i class="fa fa-external-link-alt"></i></span></td>
+<td>云上模式、本机模式</td>
+<td>同一个微信小程序里可以选择云端沙箱或远程操作桌面端</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly93d3cua2ltaS5jb20vaGVscC9raW1pLWNsYXcvb3ZlcnZpZXc=">Kimi Claw<i class="fa fa-external-link-alt"></i></span></td>
+<td>云端、桌面端、安卓设备、已部署的 OpenClaw</td>
+<td>部署位置和微信、飞书等消息渠道可以分别配置</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9hZ2VudC5taW5pbWF4aS5jb20vYWN0aXZpdHkvbWF4LWNsYXc=">MaxClaw<i class="fa fa-external-link-alt"></i></span></td>
+<td>MiniMax 托管的 OpenClaw</td>
+<td>统一提供云端工作区、长期记忆和多个通信入口</td>
+</tr>
+<tr>
+<td><span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmNvemUuY24vY296ZXNwYWNlX2FnZW50X292ZXJ2aWV3">扣子 Agent<i class="fa fa-external-link-alt"></i></span></td>
+<td>TRAE 轻量版的原生智能体可使用云电脑、云手机</td>
+<td>同一工作台还可以接入第三方和本地智能体，日程、邮箱等能力随类型变化</td>
+</tr>
+</tbody></table>
+<p><strong>WorkBuddy 和 Kimi Claw</strong>　WorkBuddy 把运行位置放在任务入口。Kimi Claw 则允许用户创建或接入部署在不同设备上的实例，再为它配置<span class="exturl" data-url="aHR0cHM6Ly93d3cua2ltaS5jb20vaGVscC9raW1pLWNsYXcvcGxhdGZvcm0tc3VwcG9ydA==">聊天频道<i class="fa fa-external-link-alt"></i></span>。前者要看当前任务选了哪个环境，后者还要看当前联系的是哪个实例。</p>
+<p><strong>Kimi Claw 和 MaxClaw</strong>　两者都托管 OpenClaw。比较这类产品时，我会单独查看工作区保留方式、停用后的数据处理和费用说明。按 <span class="exturl" data-url="aHR0cHM6Ly93d3cua2ltaS5jb20vaGVscC9raW1pLWNsYXcvb3ZlcnZpZXc=">Kimi Claw 的保留规则<i class="fa fa-external-link-alt"></i></span>，云主机保留环境和数据每天约扣除 0.6% 的会员额度，删除前需要自行备份重要文件。停止发消息和释放云端资源是两个操作。</p>
+<p><strong>本机和云端</strong>　<span class="exturl" data-url="aHR0cHM6Ly93d3cud29ya2J1ZGR5LmNuL2RvY3Mvd29ya2J1ZGR5L0Zyb20tQmVnaW5uZXItdG8tRXhwZXJ0LUd1aWRlL0Z1bmN0aW9uLURlc2NyaXB0aW9uL0F1dG9tYXRpb24tR3VpZGU=">WorkBuddy 的云端定时任务<i class="fa fa-external-link-alt"></i></span>在个人电脑关机后仍然可以执行，同时也无法直接访问本地文件。选择执行位置时，界面上应该一起展示可用目录、已连接账号和离线后的执行条件。</p>
+<h3 id="放在一起看，哪些差异会影响使用"><a href="#放在一起看，哪些差异会影响使用" class="headerlink" title="放在一起看，哪些差异会影响使用"></a>放在一起看，哪些差异会影响使用</h3><p><strong>WorkBuddy 和 dots 都能连接本机。</strong> WorkBuddy 小程序把云上、本机做成可选模式。<span class="exturl" data-url="aHR0cHM6Ly9vcGVuYWkuY29tL2luZGV4L2ludHJvZHVjaW5nLWRvdHMv">dots<i class="fa fa-external-link-alt"></i></span> 有自己的云电脑，用户还可以授权它访问其他设备。前者先选任务在哪里运行，后者更需要看清这个智能体当前连了哪些设备。</p>
+<p><strong>扣子和 Cue 都支持多个智能体协作。</strong> TRAE 轻量版允许把原生、第三方和本地智能体接到同一工作台，同一会话里的成员可能有不同的工具和运行位置。Cue 还给成员分配独立的通信身份。前者需要显示每个成员能用哪些资源，后者还需要标明对外联系时使用的身份。</p>
+<h2 id="四、定时、心跳、事件和自主跟进"><a href="#四、定时、心跳、事件和自主跟进" class="headerlink" title="四、定时、心跳、事件和自主跟进"></a>四、定时、心跳、事件和自主跟进</h2><p>这几种功能都可能表现为智能体主动发来消息，实际触发方式有区别。</p>
+<ul>
+<li><strong>定时执行</strong>　用户给出明确的执行时间。任务列表里最有用的信息是时区、下次运行时间和上次执行结果。</li>
+<li><strong>心跳检查</strong>　按一定间隔检查是否有待处理事项。<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmNvemUuY24vY296ZXNwYWNlX2pvYg==">扣子的日程文档<i class="fa fa-external-link-alt"></i></span>把心跳和定时任务单独列出，并说明后台检查也会消耗额度。设置频率时应当能看到检查内容和消耗。</li>
+<li><strong>事件触发</strong>　Grok Bot、Manus 和 Perplexity Computer 都公开了已连接应用触发任务的能力。要判断自动化为什么没有执行，需要能查到应用授权、订阅状态和最后一次收到事件的时间。</li>
+<li><strong>自主跟进</strong>　<span class="exturl" data-url="aHR0cHM6Ly9sZWFybi5jaGF0Z3B0LmNvbS9kb2NzL2RvdHM=">OpenAI dots<i class="fa fa-external-link-alt"></i></span> 可以根据已有工作自行决定何时暂停、何时继续，也能把工作委派给后台智能体。用户更需要查看当前目标、执行记录和仍在运行的子任务。</li>
+</ul>
+<p>我会把「触发来源」放进每次运行的详情里。一个任务同时配置了定时和事件触发时，只显示「刚刚执行过」，很难判断是哪一条设置生效了。</p>
+<h2 id="五、授权和暂停，具体管到哪一步"><a href="#五、授权和暂停，具体管到哪一步" class="headerlink" title="五、授权和暂停，具体管到哪一步"></a>五、授权和暂停，具体管到哪一步</h2><h3 id="Muse-把执行和授权分开"><a href="#Muse-把执行和授权分开" class="headerlink" title="Muse 把执行和授权分开"></a>Muse 把执行和授权分开</h3><p><span class="exturl" data-url="aHR0cHM6Ly9tdXNlLmFpL2Jsb2cvc2VjdXJpdHktYW5kLXNhZmV0eS1mb3ItYWktYWdlbnRzLW91ci1hcHByb2FjaC13aXRoLW11c2U=">Muse 的安全架构<i class="fa fa-external-link-alt"></i></span>公开了几个独立组件。Hatch 在 systemd-nspawn 容器中执行工具，hatch-authd 保管凭证，Sentinel 负责连接器和网络出站授权。</p>
+<p><img data-src="https://cdn.jsdelivr.net/gh/strawferry/GSS@master/uPic/2026/12-24-10-39-QAdGsP.png" alt="根据 Muse 官方说明整理的出站授权流程，省略其他安全检查"></p>
+<p>需要凭证时，容器内程序使用替代令牌。Sentinel 检查实际访问的目标、请求方法、路径和内容，获准后再按需替换为真实凭证。用户看到的是一次授权确认，系统实际限制的是即将发出的请求。</p>
+<h3 id="不同产品的确认和停止范围"><a href="#不同产品的确认和停止范围" class="headerlink" title="不同产品的确认和停止范围"></a>不同产品的确认和停止范围</h3><p><strong>Grok Bot</strong>　<span class="exturl" data-url="aHR0cHM6Ly9kb2NzLmdyb2suY29tL2dyb2stYm90L2ZhcQ==">后台例程或其他 Bot 发起的审批<i class="fa fa-external-link-alt"></i></span>大约 30 分钟后过期，用户正在参与的对话审批则可以继续等待。两种审批如果只显示相同的「待确认」，用户很难判断哪一条需要优先处理。</p>
+<p><strong>OpenAI dots</strong>　<span class="exturl" data-url="aHR0cHM6Ly9sZWFybi5jaGF0Z3B0LmNvbS9kb2NzL2RvdHMvY29udHJvbHM=">暂停当前主任务<i class="fa fa-external-link-alt"></i></span>后，已经委派的工作和后续定时任务仍要分别停止。进度页能查看时间线，以及当前等待的是授权、登录还是补充信息。</p>
+<p><strong>Cue 和 WorkBuddy</strong>　<span class="exturl" data-url="aHR0cHM6Ly9oZWxwLmN1ZS5pbS9lbi9hcnRpY2xlcy8xODQ1NzUyNC1ob3ctY2FuLWktbWFuYWdlLW15LWN1ZS1hZ2VudC1zLXBlcm1pc3Npb25z">Cue 选择 Mac 作为执行电脑时<i class="fa fa-external-link-alt"></i></span>，可以设置始终允许、每次询问或拒绝。<span class="exturl" data-url="aHR0cHM6Ly93d3cud29ya2J1ZGR5LmNuL2RvY3Mvd29ya2J1ZGR5L0Zyb20tQmVnaW5uZXItdG8tRXhwZXJ0LUd1aWRlL0Z1bmN0aW9uLURlc2NyaXB0aW9uL1Blcm1pc3Npb24tTW9kZXM=">WorkBuddy<i class="fa fa-external-link-alt"></i></span> 把当前权限放在输入框底部，运行中切换权限也会影响本次任务的后续操作。</p>
+<h2 id="六、产品设计上值得借鉴的地方"><a href="#六、产品设计上值得借鉴的地方" class="headerlink" title="六、产品设计上值得借鉴的地方"></a>六、产品设计上值得借鉴的地方</h2><p>比较下来，我会把三个入口分开设计。</p>
+<p><strong>智能体详情</strong>　列出当前身份、使用的电脑、共享这个环境的其他智能体，以及可以使用的账号。解除连接时标明受影响的任务。</p>
+<p><strong>运行记录</strong>　展示触发来源、实际执行设备、当前步骤、子任务和结果。用户在手机和电脑上打开同一条记录，看到的应该是同一次执行。</p>
+<p><strong>授权和停止</strong>　授权前列出执行账号、操作对象、可见数据和有效期。停止时区分本次运行、关联子任务和后续计划，操作完成后显示还有哪些工作在继续。</p>
+<p>这些交互都依赖后台对身份、任务和执行环境分别管理。下一篇介绍<a href="/2026/12/24/%E5%B8%B8%E9%A9%BB%E5%9E%8B%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" title="常驻型 AI 智能体的架构设计">常驻型 AI 智能体的架构设计</a>。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1/" rel="tag"># 产品设计</a>
+              <a href="/tags/%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93/" rel="tag"># 个人智能体</a>
+              <a href="/tags/Muse/" rel="tag"># Muse</a>
+              <a href="/tags/Grok-Bot/" rel="tag"># Grok Bot</a>
+              <a href="/tags/OpenAI-dots/" rel="tag"># OpenAI dots</a>
+              <a href="/tags/Manus/" rel="tag"># Manus</a>
+              <a href="/tags/WorkBuddy/" rel="tag"># WorkBuddy</a>
+              <a href="/tags/OpenClaw/" rel="tag"># OpenClaw</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/06/11/%E8%A2%8B%E9%BC%A0%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8%E4%B8%AD%E5%BF%83%EF%BC%9A%E4%B8%80%E6%AC%A1%E9%85%8D%E7%BD%AE%EF%BC%8C%E6%8E%A5%E5%85%A5%E5%A4%9A%E4%B8%AA%E4%B8%9A%E5%8A%A1%E7%B3%BB%E7%BB%9F/" rel="prev" title="袋鼠智能体应用中心：一次配置，接入多个业务系统">
+                  <i class="fa fa-angle-left"></i> 袋鼠智能体应用中心：一次配置，接入多个业务系统
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/24/%E5%B8%B8%E9%A9%BB%E5%9E%8B%20AI%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/" rel="next" title="常驻型 AI 智能体的架构设计">
+                  常驻型 AI 智能体的架构设计 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2016 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-star"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">FerryVip</span>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+  <script class="next-config" data-name="pdf" type="application/json">{"object_url":{"url":"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.min.js","integrity":"sha256-g2xji1rlE3KsGVClvuxTbcR0Kn2+wtQADSff2Tbb4zA="},"url":"/lib/pdf/web/viewer.html"}</script>
+  <script src="/js/third-party/tags/pdf.js"></script>
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.3.0/mermaid.min.js","integrity":"sha256-9y71g5Lz/KLsHjB8uXwnkuWDtAMDSzD/HdIbqhJfTAI="}}</script>
+  <script src="/js/third-party/tags/mermaid.js"></script>
+
+
+
+  <script src="/js/third-party/pace.js"></script>
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"all","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js"></script>
+
+
+
+</body>
+</html>
